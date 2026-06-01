@@ -269,6 +269,33 @@ BookSimConfig::BookSimConfig( )
   AddStrField("seed", ""); // workaround to allow special "time" value
 
   _int_map["print_activity"] = 0;
+  _int_map["print_d2d_stats"] = 0;
+
+  _int_map["ucie_trace_enable"] = 0;
+  AddStrField("ucie_trace_dir", "");
+  _int_map["ucie_trace_sample_period"] = 1;
+  _int_map["ucie_ready_feedback_delay"] = -1;
+  _int_map["ucie_reinject_interval"] = 1;
+  _float_map["ucie_reinject_rate"] = 1.0;
+  _int_map["ucie_rxq_high_watermark"] = -1;
+  AddStrField("ucie_rxq_high_watermark", "");
+  _int_map["ucie_rxq_low_watermark"] = -1;
+  AddStrField("ucie_rxq_low_watermark", "");
+  _int_map["ucie_unpack_delay_by_class"] = -1;
+  AddStrField("ucie_unpack_delay_by_class", "");
+  _int_map["ucie_tagged_flow_class"] = -1;
+  _int_map["ucie_tagged_flow_src"] = -1;
+  _int_map["ucie_tagged_flow_dest"] = -1;
+  AddStrField("ucie_tagged_flow_pids", "");
+  AddStrField("ucie_experiment_mode", "full");
+  AddStrField("ucie_tightness_scenario", "");
+  _int_map["ucie_e2e_bound_cycles"] = -1;
+  _int_map["ucie_tagged_trace_intermediate_columns"] = 1;
+
+  _int_map["ucie_serdes_ratio"] = 1;
+  _float_map["ucie_lane_width"] = 1.0;
+  _int_map["ucie_serialization_cycles"] = 0;
+  _int_map["ucie_rx_deserialization_cycles"] = 0;
 
   _int_map["print_csv_results"] = 0;
 

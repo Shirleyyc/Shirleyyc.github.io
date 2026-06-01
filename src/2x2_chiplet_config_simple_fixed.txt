@@ -1,0 +1,75 @@
+// $Id $
+
+// Copyright (c) 2007-2015, Trustees of The Leland Stanford Junior University
+// All rights reserved.
+//
+// Redistribution and use in source and binary forms, with or without
+// modification, are permitted provided that the following conditions are met:
+//
+// Redistributions of source code must retain the above copyright notice, this
+// list of conditions and the following disclaimer.
+// Redistributions in binary form must reproduce the above copyright notice,
+// this list of conditions and the following disclaimer in the documentation
+// and/or other materials provided with the distribution.
+//
+// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS"
+// AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+// IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+// ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE
+// LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+// CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+// SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
+// INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
+// CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+// ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+// POSSIBILITY OF SUCH DAMAGE.
+
+// BookSim2 配置文件：两个 2x2 mesh 相连的 chiplet（简化版）
+
+// 网络拓扑配置
+topology = chipletnet;
+routing_function = chiplet_hierarchical;
+
+// Chiplet 配置
+num_chiplets = 2;
+mesh_size_x = 2;
+mesh_size_y = 2;
+nodes_per_router = 1;
+selected_boundary_per_side = 1;
+
+// 路由算法配置
+chiplet_0_routing = xy;
+chiplet_1_routing = yx;
+
+// 流量配置
+packet_size = 1;
+flit_size = 8;
+traffic = uniform;
+injection_rate = 0.1;
+
+// 仿真配置
+sim_duration = 100000;
+print_activity = 1;
+
+// 路由器配置
+router = iq;
+vc_router = false;
+num_vcs = 1;
+
+// 缓冲区配置
+buffer_size = 4;
+
+// 信用配置
+credit_delay = 1;
+
+// 交叉开关配置
+crossbar = matrix;
+crossbar_reservation = separate;
+
+// 仲裁器配置
+vc_allocator = separable_input_first;
+switch_allocator = separable_input_first;
+
+// 统计配置
+report_interval = 10000;
+warmup_periods = 10000;

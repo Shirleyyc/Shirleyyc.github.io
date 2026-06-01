@@ -34,7 +34,7 @@ StrConst [A-Za-z_\-/\.][A-Za-z0-9_\-/\.\+(\{\,)\}]*
 
    /* Commands */
 
-\{[A-Za-z0-9_\-\.(\{\,)\}]+(\,[A-Za-z0-9_\-\.(\{\,)\}]+)*\} { yylval.name = strdup( yytext ); return STR; }
+\{[A-Za-z0-9_\-\/\.(\{\,)\}]+(\,[A-Za-z0-9_\-\/\.(\{\,)\}]+)*\} { yylval.name = strdup( yytext ); return STR; }
 
 -?[0-9]+     { yylval.num = atoi( yytext ); return NUM; }
 

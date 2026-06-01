@@ -1,0 +1,5 @@
+arch,rate,packet_latency_avg,accepted_packet_rate_avg,injected_packet_rate_avg,saturation_flag,saturation_reason
+monolithic_4x4,0.032,43.16176230500986,0.0316875,0.0316688,0,
+chiplet_4x2x2,0.032,504.1307606425703,0.031125,0.0313812,0,
+monolithic_4x4,0.034,44.84897126865671,0.0335,0.0334999,0,
+chiplet_4x2x2,0.034,1263.0114964998102,0.031112599999999997,0.031225,1,throughput_knee

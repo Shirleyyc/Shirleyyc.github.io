@@ -82,6 +82,44 @@ public:
   virtual int dest(int source);
 };
 
+class GlobalPermutationTrafficPattern : public PermutationTrafficPattern {
+protected:
+  vector<int> _node_to_global;
+  vector<int> _global_to_node;
+  GlobalPermutationTrafficPattern(int nodes,
+                                  Configuration const * const config);
+  int _GlobalSource(int source) const;
+  int _NodeFromGlobal(int global_dest) const;
+private:
+  void _BuildGlobalMappings(Configuration const * const config);
+};
+
+class GlobalBitCompTrafficPattern : public GlobalPermutationTrafficPattern {
+public:
+  GlobalBitCompTrafficPattern(int nodes, Configuration const * const config);
+  virtual int dest(int source);
+};
+
+class GlobalTransposeTrafficPattern : public GlobalPermutationTrafficPattern {
+private:
+  int _shift;
+public:
+  GlobalTransposeTrafficPattern(int nodes, Configuration const * const config);
+  virtual int dest(int source);
+};
+
+class GlobalBitRevTrafficPattern : public GlobalPermutationTrafficPattern {
+public:
+  GlobalBitRevTrafficPattern(int nodes, Configuration const * const config);
+  virtual int dest(int source);
+};
+
+class GlobalShuffleTrafficPattern : public GlobalPermutationTrafficPattern {
+public:
+  GlobalShuffleTrafficPattern(int nodes, Configuration const * const config);
+  virtual int dest(int source);
+};
+
 class DigitPermutationTrafficPattern : public PermutationTrafficPattern {
 protected:
   int _k;
@@ -168,6 +206,31 @@ private:
 public:
   HotSpotTrafficPattern(int nodes, vector<int> hotspots, 
 			vector<int> rates = vector<int>());
+  virtual int dest(int source);
+};
+
+class FixedPairTrafficPattern : public TrafficPattern {
+private:
+  int _src;
+  int _dst;
+public:
+  FixedPairTrafficPattern(int nodes, int src, int dst);
+  virtual int dest(int source);
+};
+
+class AXI4TrafficPattern : public TrafficPattern {
+public:
+  AXI4TrafficPattern(int nodes);
+  virtual int dest(int source);
+};
+
+class AXI4RemoteUniformTrafficPattern : public TrafficPattern {
+private:
+  int _num_chiplets;
+  int _nodes_per_chiplet;
+public:
+  AXI4RemoteUniformTrafficPattern(int nodes, int num_chiplets,
+                                  int nodes_per_chiplet);
   virtual int dest(int source);
 };
 

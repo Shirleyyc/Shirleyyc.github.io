@@ -39,6 +39,7 @@
 #include "random_utils.hpp" 
 #include "vc.hpp"
 #include "packet_reply_info.hpp"
+#include "chiplet/ucie_trace.hpp"
 
 TrafficManager * TrafficManager::New(Configuration const & config,
                                      vector<Network *> const & net)
@@ -669,6 +670,8 @@ void TrafficManager::_RetireFlit( Flit *f, int dest )
         err << "Flit " << f->id << " arrived at incorrect output " << dest;
         Error( err.str( ) );
     }
+
+    UcieTrace::TaggedFlitRetired(f, dest);
   
     if((_slowest_flit[f->cl] < 0) ||
        (_flat_stats[f->cl]->Max() < (f->atime - f->itime)))
@@ -679,6 +682,7 @@ void TrafficManager::_RetireFlit( Flit *f, int dest )
     }
       
     if ( f->tail ) {
+        UcieTrace::PacketDestinationDelivery(f, dest, f->atime);
         Flit * head;
         if(f->head) {
             head = f;
@@ -902,6 +906,9 @@ void TrafficManager::_GeneratePacket( int source, int stype,
             f->tail = true;
         } else {
             f->tail = false;
+        }
+        if(i == 0) {
+            UcieTrace::PacketSourceInjection(f, size);
         }
     
         f->vc  = -1;
@@ -1212,6 +1219,7 @@ void TrafficManager::_Step( )
                                << "." << endl;
                 }
                 f->itime = _time;
+                UcieTrace::HeadNetworkInject(f);
 
                 // Pass VC "back"
                 if(!_partial_packets[n][c].empty() && !f->tail) {

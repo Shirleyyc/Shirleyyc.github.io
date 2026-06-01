@@ -35,7 +35,7 @@ class Credit {
 
 public:
 
-  set<int> vc;
+  std::set<int> vc;
 
   // these are only used by the event router
   bool head, tail;
@@ -49,8 +49,8 @@ public:
   static int OutStanding();
 private:
 
-  static stack<Credit *> _all;
-  static stack<Credit *> _free;
+  static std::stack<Credit *> _all;
+  static std::stack<Credit *> _free;
 
   Credit();
   ~Credit() {}

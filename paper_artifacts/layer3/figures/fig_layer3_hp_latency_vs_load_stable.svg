@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="470" viewBox="0 0 860 470">
+<rect width="100%" height="100%" fill="white"/>
+<text x="430.0" y="28" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700">Layer3: HP Latency in Stable Range</text>
+<line x1="76" y1="405" x2="830" y2="405" stroke="#111"/>
+<line x1="76" y1="55" x2="76" y2="405" stroke="#111"/>
+<line x1="76" y1="405.0" x2="830" y2="405.0" stroke="#e5e7eb"/>
+<text x="68" y="409.0" text-anchor="end" font-family="Arial" font-size="11">0</text>
+<line x1="76" y1="335.0" x2="830" y2="335.0" stroke="#e5e7eb"/>
+<text x="68" y="339.0" text-anchor="end" font-family="Arial" font-size="11">28</text>
+<line x1="76" y1="265.0" x2="830" y2="265.0" stroke="#e5e7eb"/>
+<text x="68" y="269.0" text-anchor="end" font-family="Arial" font-size="11">56</text>
+<line x1="76" y1="195.0" x2="830" y2="195.0" stroke="#e5e7eb"/>
+<text x="68" y="199.0" text-anchor="end" font-family="Arial" font-size="11">84</text>
+<line x1="76" y1="125.0" x2="830" y2="125.0" stroke="#e5e7eb"/>
+<text x="68" y="129.0" text-anchor="end" font-family="Arial" font-size="11">113</text>
+<line x1="76" y1="55.0" x2="830" y2="55.0" stroke="#e5e7eb"/>
+<text x="68" y="59.0" text-anchor="end" font-family="Arial" font-size="11">141</text>
+<text x="76.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.005</text>
+<text x="226.8" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.01</text>
+<text x="377.6" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.015</text>
+<text x="528.4" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.02</text>
+<text x="679.2" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.025</text>
+<text x="830.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.03</text>
+<polyline points="76.0,320.2 226.8,319.6 377.6,317.8 528.4,316.5 679.2,315.6 830.0,313.6" fill="none" stroke="#2563eb" stroke-width="2.5"/>
+<circle cx="76.0" cy="320.2" r="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="226.8" cy="319.6" r="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="377.6" cy="317.8" r="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="528.4" cy="316.5" r="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="679.2" cy="315.6" r="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.7"/>
+<circle cx="830.0" cy="313.6" r="4" fill="#2563eb" stroke="#2563eb" stroke-width="1.7"/>
+<polyline points="76.0,225.5 226.8,221.6 377.6,218.7 528.4,212.6 679.2,199.8 830.0,100.7" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+<circle cx="76.0" cy="225.5" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<circle cx="226.8" cy="221.6" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<circle cx="377.6" cy="218.7" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<circle cx="528.4" cy="212.6" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<circle cx="679.2" cy="199.8" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<circle cx="830.0" cy="100.7" r="4" fill="#dc2626" stroke="#dc2626" stroke-width="1.7"/>
+<line x1="96" y1="75" x2="124" y2="75" stroke="#2563eb" stroke-width="3"/>
+<text x="132" y="79" font-family="Arial" font-size="13">monolithic_4x4</text>
+<line x1="96" y1="99" x2="124" y2="99" stroke="#dc2626" stroke-width="3"/>
+<text x="132" y="103" font-family="Arial" font-size="13">chiplet_4x2x2</text>
+<text x="430.0" y="455" text-anchor="middle" font-family="Arial" font-size="13">Injection rate</text>
+<text x="18" y="235.0" transform="rotate(-90 18 235.0)" text-anchor="middle" font-family="Arial" font-size="13">Average packet latency (cycles)</text>
+</svg>

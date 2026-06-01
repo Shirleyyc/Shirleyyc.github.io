@@ -1,0 +1,4 @@
+flow,class,src,dest,T_src,T_boundary_det_1,T_transit,T_boundary_det_2,burst_term,T_dest,D_bound
+f1,0,0,15,17.0,22.0,7.0,22.0,9.25,17.0,94
+f2,1,2,13,12.0,73.1,7.0,73.1,9.6,12.0,187
+f3,2,3,12,7.0,116.6,7.0,116.6,5.4,7.0,260

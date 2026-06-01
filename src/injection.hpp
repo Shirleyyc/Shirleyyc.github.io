@@ -51,6 +51,14 @@ public:
   virtual bool test(int source);
 };
 
+class SingleSourceInjectionProcess : public InjectionProcess {
+private:
+  int _single_source;
+public:
+  SingleSourceInjectionProcess(int nodes, double rate, int single_source);
+  virtual bool test(int source);
+};
+
 class OnOffInjectionProcess : public InjectionProcess {
 private:
   double _alpha;
@@ -61,6 +69,38 @@ private:
 public:
   OnOffInjectionProcess(int nodes, double rate, double alpha, double beta, 
 			double r1, vector<int> initial);
+  virtual void reset();
+  virtual bool test(int source);
+};
+
+class SingleSourceOnOffInjectionProcess : public InjectionProcess {
+private:
+  int _single_source;
+  double _alpha;
+  double _beta;
+  double _r1;
+  int _initial;
+  int _state;
+public:
+  SingleSourceOnOffInjectionProcess(int nodes, double rate, int single_source,
+                                    double alpha, double beta, double r1,
+                                    int initial);
+  virtual void reset();
+  virtual bool test(int source);
+};
+
+class PeriodicBurstInjectionProcess : public InjectionProcess {
+private:
+  int _period;
+  int _burst_length;
+  vector<int> _slot;
+  vector<int> _active;
+  vector<int> _phase;
+public:
+  PeriodicBurstInjectionProcess(int nodes, double rate, int period,
+                                int burst_length,
+                                vector<int> const & active_sources,
+                                vector<int> const & phases);
   virtual void reset();
   virtual bool test(int source);
 };

@@ -60,7 +60,8 @@ void Configuration::Assign(string const & field, string const & value)
   if(match != _str_map.end()) {
     _str_map[field] = value;
   } else {
-    ParseError("Unknown string field: " + field);
+    // 允许未知的字符串配置项
+    _str_map[field] = value;
   }
 }
 
@@ -72,7 +73,22 @@ void Configuration::Assign(string const & field, int value)
   if(match != _int_map.end()) {
     _int_map[field] = value;
   } else {
-    ParseError("Unknown integer field: " + field);
+    // 允许未知的整数配置项
+    _int_map[field] = value;
+  }
+
+  // Keep vector-capable fields (stored in _str_map) in sync even when the
+  // parser tokenizes a numeric literal as an integer.
+  map<string, string>::const_iterator str_match = _str_map.find(field);
+  if(str_match != _str_map.end()) {
+    ostringstream oss;
+    oss << value;
+    _str_map[field] = oss.str();
+  }
+
+  map<string, double>::const_iterator float_match = _float_map.find(field);
+  if(float_match != _float_map.end()) {
+    _float_map[field] = static_cast<double>(value);
   }
 }
 
@@ -84,7 +100,15 @@ void Configuration::Assign(string const & field, double value)
   if(match != _float_map.end()) {
     _float_map[field] = value;
   } else {
-    ParseError("Unknown double field: " + field);
+    // 允许未知的浮点数配置项
+    _float_map[field] = value;
+  }
+
+  map<string, string>::const_iterator str_match = _str_map.find(field);
+  if(str_match != _str_map.end()) {
+    ostringstream oss;
+    oss << value;
+    _str_map[field] = oss.str();
   }
 }
 
@@ -344,11 +368,11 @@ vector<string> tokenize_str(string const & data)
 
   size_t curr = start;
 
-  while(string::npos != (curr = data.find_first_of("{,}", curr))) {
+  while(string::npos != (curr = data.find_first_of("{,}()", curr))) {
     
-    if(data[curr] == '{') {
+    if((data[curr] == '{') || (data[curr] == '(')) {
       ++nested;
-    } else if((data[curr] == '}') && nested) {
+    } else if(((data[curr] == '}') || (data[curr] == ')')) && nested) {
       --nested;
     } else if(!nested) {
       if(curr > start) {

@@ -72,10 +72,35 @@ InjectionProcess * InjectionProcess::New(string const & inject, int nodes,
     }
   }
   vector<string> params = tokenize_str(param_str);
+  if((params.size() <= 1) && (param_str.find(',') != string::npos)) {
+    params = tokenize_str("{" + param_str + "}");
+  }
 
   InjectionProcess * result = NULL;
   if(process_name == "bernoulli") {
     result = new BernoulliInjectionProcess(nodes, load);
+  } else if(process_name == "single_source") {
+    if(params.size() < 1) {
+      cout << "Missing source parameter for injection process: " << inject
+           << endl;
+      exit(-1);
+    }
+    int single_source = atoi(params[0].c_str());
+    result = new SingleSourceInjectionProcess(nodes, load, single_source);
+  } else if(process_name == "single_source_on_off") {
+    if(params.size() < 4) {
+      cout << "Missing parameters for injection process: " << inject
+           << ". Expected single_source_on_off(src,alpha,beta,r1[,initial])."
+           << endl;
+      exit(-1);
+    }
+    int single_source = atoi(params[0].c_str());
+    double alpha = atof(params[1].c_str());
+    double beta = atof(params[2].c_str());
+    double r1 = atof(params[3].c_str());
+    int initial = (params.size() > 4) ? atoi(params[4].c_str()) : 0;
+    result = new SingleSourceOnOffInjectionProcess(nodes, load, single_source,
+                                                   alpha, beta, r1, initial);
   } else if(process_name == "on_off") {
     bool missing_params = false;
     double alpha = numeric_limits<double>::quiet_NaN();
@@ -125,6 +150,24 @@ InjectionProcess * InjectionProcess::New(string const & inject, int nodes,
       }
     }
     result = new OnOffInjectionProcess(nodes, load, alpha, beta, r1, initial);
+  } else if(process_name == "periodic_burst") {
+    if(params.size() < 2) {
+      cout << "Missing parameters for injection process: " << inject << endl;
+      exit(-1);
+    }
+    int period = atoi(params[0].c_str());
+    int burst_length = atoi(params[1].c_str());
+    vector<int> active_sources;
+    if(params.size() > 2) {
+      active_sources = tokenize_int(params[2]);
+    }
+    vector<int> phases;
+    if(params.size() > 3) {
+      phases = tokenize_int(params[3]);
+    }
+    result = new PeriodicBurstInjectionProcess(nodes, load, period,
+                                               burst_length, active_sources,
+                                               phases);
   } else {
     cout << "Invalid injection process: " << inject << endl;
     exit(-1);
@@ -143,6 +186,29 @@ BernoulliInjectionProcess::BernoulliInjectionProcess(int nodes, double rate)
 bool BernoulliInjectionProcess::test(int source)
 {
   assert((source >= 0) && (source < _nodes));
+  return (RandomFloat() < _rate);
+}
+
+//=============================================================
+
+SingleSourceInjectionProcess::SingleSourceInjectionProcess(int nodes,
+                                                           double rate,
+                                                           int single_source)
+  : InjectionProcess(nodes, rate), _single_source(single_source)
+{
+  if((_single_source < 0) || (_single_source >= _nodes)) {
+    cout << "Error: single_source injection process requires a valid source "
+         << "within [0, " << (_nodes - 1) << "]." << endl;
+    exit(-1);
+  }
+}
+
+bool SingleSourceInjectionProcess::test(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  if(source != _single_source) {
+    return false;
+  }
   return (RandomFloat() < _rate);
 }
 
@@ -187,4 +253,138 @@ bool OnOffInjectionProcess::test(int source)
 
   // generate packet
   return _state[source] && (RandomFloat() < _r1);
+}
+
+SingleSourceOnOffInjectionProcess::SingleSourceOnOffInjectionProcess(
+    int nodes, double rate, int single_source, double alpha, double beta,
+    double r1, int initial)
+  : InjectionProcess(nodes, rate),
+    _single_source(single_source),
+    _alpha(alpha),
+    _beta(beta),
+    _r1(r1),
+    _initial(initial ? 1 : 0),
+    _state(0)
+{
+  if((_single_source < 0) || (_single_source >= _nodes)) {
+    cout << "Error: single_source_on_off requires a valid source within [0, "
+         << (_nodes - 1) << "]." << endl;
+    exit(-1);
+  }
+  if((_alpha < 0.0) || (_alpha > 1.0) ||
+     (_beta < 0.0) || (_beta > 1.0) ||
+     (_r1 < 0.0) || (_r1 > 1.0)) {
+    cout << "Error: single_source_on_off alpha, beta, and r1 must be in [0,1]."
+         << endl;
+    exit(-1);
+  }
+  reset();
+}
+
+void SingleSourceOnOffInjectionProcess::reset()
+{
+  _state = _initial;
+}
+
+bool SingleSourceOnOffInjectionProcess::test(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  if(source != _single_source) {
+    return false;
+  }
+  _state = _state ? (RandomFloat() >= _beta) : (RandomFloat() < _alpha);
+  return _state && (RandomFloat() < _r1);
+}
+
+PeriodicBurstInjectionProcess::PeriodicBurstInjectionProcess(
+    int nodes, double rate, int period, int burst_length,
+    vector<int> const & active_sources, vector<int> const & phases)
+  : InjectionProcess(nodes, rate), _period(period),
+    _burst_length(burst_length), _slot(nodes, 0), _active(nodes, 1),
+    _phase(nodes, 0)
+{
+  if(_period <= 0) {
+    cout << "Error: periodic_burst requires period > 0." << endl;
+    exit(-1);
+  }
+  if((_burst_length < 0) || (_burst_length > _period)) {
+    cout << "Error: periodic_burst requires burst_length within [0, period]."
+         << endl;
+    exit(-1);
+  }
+
+  if(!active_sources.empty()) {
+    _active.assign(nodes, 0);
+    for(size_t i = 0; i < active_sources.size(); ++i) {
+      int const src = active_sources[i];
+      if((src < 0) || (src >= nodes)) {
+        cout << "Error: periodic_burst active source " << src
+             << " is outside [0, " << (nodes - 1) << "]." << endl;
+        exit(-1);
+      }
+      _active[src] = 1;
+    }
+  }
+
+  if(!phases.empty()) {
+    if(phases.size() == 1) {
+      int phase = phases[0] % _period;
+      if(phase < 0) {
+        phase += _period;
+      }
+      for(int n = 0; n < nodes; ++n) {
+        _phase[n] = phase;
+      }
+    } else if(!active_sources.empty() && (phases.size() == active_sources.size())) {
+      for(size_t i = 0; i < active_sources.size(); ++i) {
+        int phase = phases[i] % _period;
+        if(phase < 0) {
+          phase += _period;
+        }
+        _phase[active_sources[i]] = phase;
+      }
+    } else if(phases.size() == static_cast<size_t>(nodes)) {
+      for(int n = 0; n < nodes; ++n) {
+        int phase = phases[n] % _period;
+        if(phase < 0) {
+          phase += _period;
+        }
+        _phase[n] = phase;
+      }
+    } else {
+      cout << "Error: periodic_burst phase parameter must be a scalar, match "
+           << "the active source count, or contain one entry per node." << endl;
+      exit(-1);
+    }
+  }
+
+  reset();
+}
+
+void PeriodicBurstInjectionProcess::reset()
+{
+  for(int n = 0; n < _nodes; ++n) {
+    _slot[n] = 0;
+  }
+}
+
+bool PeriodicBurstInjectionProcess::test(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+
+  if(!_active[source]) {
+    return false;
+  }
+
+  // This process emits a deterministic periodic staircase. A burst of length
+  // _burst_length starts every _period slots at the configured phase. The
+  // inherited _rate is intentionally ignored so the pattern is controlled
+  // entirely by (period, burst_length, phase).
+  int phase = (_slot[source] - _phase[source]) % _period;
+  if(phase < 0) {
+    phase += _period;
+  }
+  bool const send = (phase < _burst_length);
+  ++_slot[source];
+  return send;
 }

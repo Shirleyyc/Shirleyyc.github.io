@@ -1,0 +1,60 @@
+layer,artifact_type,status,source_path,curated_path,description,paper_use
+all,doc,copied,tmpdoc/experiment_progress_summary.md,paper_artifacts/docs/experiment_progress_summary.md,Current high-level progress summary for Layer1/2/3,paper planning / status
+layer1,doc,copied,tmpdoc/layer1_twoclass_config.md,paper_artifacts/docs/layer1_twoclass_config.md,Layer1 two-class no-gate experiment design and tuning notes,Layer1 method/results writing
+layer2,doc,copied,tmpdoc/layer2_sweep_progress.md,paper_artifacts/docs/layer2_sweep_progress.md,Layer2 sweep design and current result interpretation,Layer2 method/results writing
+layer3,doc,copied,tmpdoc/layer3_bitcomp_perf.md,paper_artifacts/docs/layer3_bitcomp_perf.md,Layer3 global bit-complement architecture comparison notes,Layer3 method/results writing
+all,doc,copied,tmpdoc/ucie_parameter_semantics_memory.md,paper_artifacts/docs/ucie_parameter_semantics_memory.md,UCIe parameter semantics memory,parameter explanation
+all,doc,copied,tmpdoc/MEMORY.md,paper_artifacts/docs/MEMORY.md,Working memory / latest experiment pointers,navigation
+layer1,config,copied,testchiplet/configs/ucie_l1_twoclass_0005_sync_pt16_hpP14B1_beP200B5ph0_rxrelease.cfg,paper_artifacts/configs/layer1/ucie_l1_twoclass_0005_sync_pt16_hpP14B1_beP200B5ph0_rxrelease.cfg,Final Layer1 two-class no-gate/rx-release config,Layer1-A main case
+layer1,bound,copied,testchiplet/bounds/l1_twoclass_0005_sync_pt16_hpP14B1_beP200B5ph0_bounds.csv,paper_artifacts/layer1/results/l1_twoclass_bounds.csv,Analytical bound CSV for final Layer1 case,D_bound input
+layer1,result,copied,runs/layer1_twoclass_BEunp2/l1_twoclass_summary.csv,paper_artifacts/layer1/results/l1_twoclass_summary.csv,Final Layer1 HP/BE bound-vs-sim summary,paper table
+layer1,status,missing,runs/layer1_twoclass_BEunp2/STATUS.md,paper_artifacts/layer1/results/STATUS.md,Final Layer1 run status,result provenance
+layer1,figure,copied,runs/layer1_twoclass_BEunp2/fig_l1_twoclass_qian_delay_record.svg,paper_artifacts/layer1/figures/fig_l1_twoclass_qian_delay_record.svg,Qian-style HP/BE delay record with bounds,paper figure
+layer1,figure,copied,runs/layer1_twoclass_BEunp2/fig_l1_twoclass_qian_delay_record.png,paper_artifacts/layer1/figures/fig_l1_twoclass_qian_delay_record.png,PNG version of delay record,slides / preview
+layer1,figure,copied,runs/layer1_twoclass_BEunp2/fig_l1_twoclass_decomposition.svg,paper_artifacts/layer1/figures/fig_l1_twoclass_decomposition.svg,Layer1 analytical delay decomposition,paper figure
+layer1,script,copied,scripts/compute_l1_twoclass_bounds.py,paper_artifacts/scripts/compute_l1_twoclass_bounds.py,Computes Layer1 two-class analytical bounds,reproducibility
+layer1,script,copied,scripts/run_l1_twoclass_validation.py,paper_artifacts/scripts/run_l1_twoclass_validation.py,Runs/aggregates Layer1 two-class validation,reproducibility
+layer1,script,copied,scripts/tune_l1_twoclass.py,paper_artifacts/scripts/tune_l1_twoclass.py,Layer1 wrapper for synchronized cfg/bound tuning,reproducibility
+layer2,script,copied,scripts/run_layer2_v2_sweep.py,paper_artifacts/scripts/run_layer2_v2_sweep.py,Layer2 sweep runner for lane/packetization/release/priority families,reproducibility
+layer2,result,copied,runs/layer2_v2_twoclass_L2A_lane_fixed_bound/L2A_lane_summary.csv,paper_artifacts/layer2/L2A_lane/L2A_lane_summary.csv,Layer2-A lane/PHY bandwidth sweep summary,paper table/plot source
+layer2,result,copied,runs/layer2_v2_twoclass_L2A_lane_fixed_bound/layer2_v2_summary.csv,paper_artifacts/layer2/L2A_lane/layer2_v2_summary.csv,Layer2-A aggregate summary,paper data source
+layer2,status,copied,runs/layer2_v2_twoclass_L2A_lane_fixed_bound/STATUS.md,paper_artifacts/layer2/L2A_lane/STATUS.md,Layer2-A status,result provenance
+layer2,figure,copied,runs/layer2_v2_twoclass_L2A_lane_fixed_bound/fig_L2A_lane_bound_vs_sim.svg,paper_artifacts/layer2/L2A_lane/fig_L2A_lane_bound_vs_sim.svg,Lane sweep bound vs simulation,paper figure
+layer2,figure,copied,runs/layer2_v2_twoclass_L2A_lane_fixed_bound/fig_L2A_lane_component_trend.svg,paper_artifacts/layer2/L2A_lane/fig_L2A_lane_component_trend.svg,Lane sweep component trend,supporting figure
+layer2,result,copied,runs/layer2_v2_twoclass_L2B_pkt_fixed/L2B_pkt_summary.csv,paper_artifacts/layer2/L2B_packetization/L2B_pkt_summary.csv,Layer2-B packetization/load sweep summary,paper table/plot source
+layer2,result,copied,runs/layer2_v2_twoclass_L2B_pkt_fixed/layer2_v2_summary.csv,paper_artifacts/layer2/L2B_packetization/layer2_v2_summary.csv,Layer2-B aggregate summary,paper data source
+layer2,status,copied,runs/layer2_v2_twoclass_L2B_pkt_fixed/STATUS.md,paper_artifacts/layer2/L2B_packetization/STATUS.md,Layer2-B status,result provenance
+layer2,figure,copied,runs/layer2_v2_twoclass_L2B_pkt_fixed/fig_L2B_packetization_tradeoff.svg,paper_artifacts/layer2/L2B_packetization/fig_L2B_packetization_tradeoff.svg,Packetization tradeoff figure,paper figure
+layer2,result,copied,runs/layer2_v2_twoclass_L2C_reinject_fixed_v2/L2C_release_summary.csv,paper_artifacts/layer2/L2C_reinjection/L2C_release_summary.csv,Layer2-C reinjection/release sweep summary,paper table/plot source
+layer2,result,copied,runs/layer2_v2_twoclass_L2C_reinject_fixed_v2/layer2_v2_summary.csv,paper_artifacts/layer2/L2C_reinjection/layer2_v2_summary.csv,Layer2-C aggregate summary,paper data source
+layer2,status,copied,runs/layer2_v2_twoclass_L2C_reinject_fixed_v2/STATUS.md,paper_artifacts/layer2/L2C_reinjection/STATUS.md,Layer2-C status,result provenance
+layer2,figure,copied,runs/layer2_v2_twoclass_L2C_reinject_fixed_v2/fig_L2C_reinjection_release_sweep.svg,paper_artifacts/layer2/L2C_reinjection/fig_L2C_reinjection_release_sweep.svg,Reinjection/release sweep figure,paper figure
+layer2,result,copied,runs/layer2_v2_twoclass_L2D_priority_fastrelease/L2D_priority_summary.csv,paper_artifacts/layer2/L2D_priority/L2D_priority_summary.csv,Layer2-D priority/heterogeneous traffic summary,paper table/plot source
+layer2,result,copied,runs/layer2_v2_twoclass_L2D_priority_fastrelease/layer2_v2_summary.csv,paper_artifacts/layer2/L2D_priority/layer2_v2_summary.csv,Layer2-D aggregate summary,paper data source
+layer2,status,copied,runs/layer2_v2_twoclass_L2D_priority_fastrelease/STATUS.md,paper_artifacts/layer2/L2D_priority/STATUS.md,Layer2-D status,result provenance
+layer2,figure,copied,runs/layer2_v2_twoclass_L2D_priority_fastrelease/fig_L2D_priority_delay.svg,paper_artifacts/layer2/L2D_priority/fig_L2D_priority_delay.svg,Priority sweep delay figure,paper figure
+layer2,figure,copied,runs/layer2_v2_twoclass_L2D_priority_fastrelease/fig_L2D_priority_components.svg,paper_artifacts/layer2/L2D_priority/fig_L2D_priority_components.svg,Priority sweep component figure,supporting figure
+layer3,script,copied,scripts/run_layer3_bitcomp_perf.py,paper_artifacts/scripts/run_layer3_bitcomp_perf.py,Layer3 bit-complement performance runner,reproducibility
+layer3,script,copied,scripts/dump_layer3_bitcomp_routes.py,paper_artifacts/scripts/dump_layer3_bitcomp_routes.py,Layer3 bit-complement route/resource dump generator,route explanation
+layer3,config,copied,testchiplet/configs/layer3_monolithic_global_bitcomp_template.cfg,paper_artifacts/configs/layer3/layer3_monolithic_global_bitcomp_template.cfg,Layer3 monolithic 4x4 template,architecture baseline
+layer3,config,copied,testchiplet/configs/layer3_chiplet_global_bitcomp_template.cfg,paper_artifacts/configs/layer3/layer3_chiplet_global_bitcomp_template.cfg,Layer3 4-chiplet template,chiplet architecture
+layer3,config,copied,testchiplet/configs/chiplet_0.cfg,paper_artifacts/configs/topology/chiplet_0.cfg,Chiplet 0 local topology config,topology source
+layer3,config,copied,testchiplet/configs/chiplet_1.cfg,paper_artifacts/configs/topology/chiplet_1.cfg,Chiplet 1 local topology config,topology source
+layer3,config,copied,testchiplet/configs/chiplet_2.cfg,paper_artifacts/configs/topology/chiplet_2.cfg,Chiplet 2 local topology config,topology source
+layer3,config,copied,testchiplet/configs/chiplet_3.cfg,paper_artifacts/configs/topology/chiplet_3.cfg,Chiplet 3 local topology config,topology source
+layer3,config,copied,testchiplet/configs/chiplet_links_4chiplet_2x2.txt,paper_artifacts/configs/topology/chiplet_links_4chiplet_2x2.txt,4-chiplet 2x2 inter-chiplet link file,topology source
+layer3,result,copied,runs/layer3_bitcomp_twoclass_final/layer3_bitcomp_summary.csv,paper_artifacts/layer3/performance/layer3_bitcomp_summary.csv,Layer3 full rate sweep summary,paper table/plot source
+layer3,result,copied,runs/layer3_bitcomp_twoclass_final/layer3_stable_aggregate_summary.csv,paper_artifacts/layer3/performance/layer3_stable_aggregate_summary.csv,Layer3 stable-region aggregate summary,paper table/plot source
+layer3,result,copied,runs/layer3_bitcomp_twoclass_final/layer3_knee_probe_summary.csv,paper_artifacts/layer3/performance/layer3_knee_probe_summary.csv,Layer3 saturation/knee probe summary,supporting table
+layer3,status,copied,runs/layer3_bitcomp_twoclass_final/LAYER3_FINAL_STATUS.md,paper_artifacts/layer3/performance/LAYER3_FINAL_STATUS.md,Layer3 final status and interpretation,paper writing
+layer3,status,copied,runs/layer3_bitcomp_twoclass_final/STATUS.md,paper_artifacts/layer3/performance/STATUS.md,Layer3 run status,result provenance
+layer3,figure,copied,runs/layer3_bitcomp_twoclass_final/fig_layer3_latency_vs_load_stable.svg,paper_artifacts/layer3/figures/fig_layer3_latency_vs_load_stable.svg,"Average latency vs load, stable region",paper figure
+layer3,figure,copied,runs/layer3_bitcomp_twoclass_final/fig_layer3_max_latency_vs_load_stable.svg,paper_artifacts/layer3/figures/fig_layer3_max_latency_vs_load_stable.svg,"Max latency vs load, stable region",supporting figure
+layer3,figure,copied,runs/layer3_bitcomp_twoclass_final/fig_layer3_throughput_vs_load_stable.svg,paper_artifacts/layer3/figures/fig_layer3_throughput_vs_load_stable.svg,"Throughput vs load, stable region",paper figure
+layer3,figure,copied,runs/layer3_bitcomp_twoclass_final/fig_layer3_latency_with_knee_probe.svg,paper_artifacts/layer3/figures/fig_layer3_latency_with_knee_probe.svg,Latency with saturation/knee probe,supporting figure
+layer3,figure,copied,runs/layer3_bitcomp_twoclass_final/fig_layer3_hp_latency_vs_load_stable.svg,paper_artifacts/layer3/figures/fig_layer3_hp_latency_vs_load_stable.svg,HP class latency vs load,class-specific analysis
+layer3,figure,copied,runs/layer3_bitcomp_twoclass_final/fig_layer3_be_latency_vs_load_stable.svg,paper_artifacts/layer3/figures/fig_layer3_be_latency_vs_load_stable.svg,BE class latency vs load,class-specific analysis
+layer3,route,copied,runs/layer3_bitcomp_twoclass/route_dump/flow_routes.csv,paper_artifacts/layer3/route_dump/flow_routes.csv,Global bit-complement per-flow route dump,route explanation
+layer3,route,copied,runs/layer3_bitcomp_twoclass/route_dump/boundary_sharing.csv,paper_artifacts/layer3/route_dump/boundary_sharing.csv,Boundary sharing table for bit-complement flows,route/resource explanation
+layer3,route,copied,runs/layer3_bitcomp_twoclass/route_dump/tagged_resource_sharing.csv,paper_artifacts/layer3/route_dump/tagged_resource_sharing.csv,Tagged 0->15 resource sharing table,route/resource explanation
+layer3,figure,copied,runs/layer3_bitcomp_twoclass/fig_layer3_global_bitcomp_flow_clean.png,paper_artifacts/layer3/figures/fig_layer3_global_bitcomp_flow_clean.png,Clean global bit-complement flow diagram,paper/slides figure

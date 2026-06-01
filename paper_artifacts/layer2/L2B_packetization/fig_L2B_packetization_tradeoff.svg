@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700">Layer2-B: Packetization Timeout Tradeoff (BE period=200, burst=5)</text>
+<line x1="70" y1="405" x2="830" y2="405" stroke="#222"/>
+<line x1="70" y1="55" x2="70" y2="405" stroke="#222"/>
+<line x1="830" y1="55" x2="830" y2="405" stroke="#222"/>
+<line x1="70" y1="405.0" x2="830" y2="405.0" stroke="#e8e8e8"/>
+<text x="62" y="409.0" text-anchor="end" font-family="Arial" font-size="11">0</text>
+<text x="838" y="409.0" text-anchor="start" font-family="Arial" font-size="11">0.0</text>
+<line x1="70" y1="335.0" x2="830" y2="335.0" stroke="#e8e8e8"/>
+<text x="62" y="339.0" text-anchor="end" font-family="Arial" font-size="11">90</text>
+<text x="838" y="339.0" text-anchor="start" font-family="Arial" font-size="11">0.2</text>
+<line x1="70" y1="265.0" x2="830" y2="265.0" stroke="#e8e8e8"/>
+<text x="62" y="269.0" text-anchor="end" font-family="Arial" font-size="11">181</text>
+<text x="838" y="269.0" text-anchor="start" font-family="Arial" font-size="11">0.4</text>
+<line x1="70" y1="195.0" x2="830" y2="195.0" stroke="#e8e8e8"/>
+<text x="62" y="199.0" text-anchor="end" font-family="Arial" font-size="11">271</text>
+<text x="838" y="199.0" text-anchor="start" font-family="Arial" font-size="11">0.6</text>
+<line x1="70" y1="125.0" x2="830" y2="125.0" stroke="#e8e8e8"/>
+<text x="62" y="129.0" text-anchor="end" font-family="Arial" font-size="11">362</text>
+<text x="838" y="129.0" text-anchor="start" font-family="Arial" font-size="11">0.8</text>
+<line x1="70" y1="55.0" x2="830" y2="55.0" stroke="#e8e8e8"/>
+<text x="62" y="59.0" text-anchor="end" font-family="Arial" font-size="11">452</text>
+<text x="838" y="59.0" text-anchor="start" font-family="Arial" font-size="11">1.0</text>
+<line x1="70.0" y1="405" x2="70.0" y2="410" stroke="#222"/>
+<text x="70.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0</text>
+<line x1="117.5" y1="405" x2="117.5" y2="410" stroke="#222"/>
+<text x="117.5" y="427" text-anchor="middle" font-family="Arial" font-size="11">4</text>
+<line x1="165.0" y1="405" x2="165.0" y2="410" stroke="#222"/>
+<text x="165.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">8</text>
+<line x1="260.0" y1="405" x2="260.0" y2="410" stroke="#222"/>
+<text x="260.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">16</text>
+<line x1="450.0" y1="405" x2="450.0" y2="410" stroke="#222"/>
+<text x="450.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">32</text>
+<line x1="830.0" y1="405" x2="830.0" y2="410" stroke="#222"/>
+<text x="830.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">64</text>
+<polyline points="70.0,251.1 117.5,241.0 165.0,231.7 260.0,211.6 450.0,172.2 830.0,92.5" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="70.0" cy="251.1" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="117.5" cy="241.0" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="165.0" cy="231.7" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="260.0" cy="211.6" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="450.0" cy="172.2" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="830.0" cy="92.5" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<polyline points="70.0,254.2 117.5,254.2 165.0,253.4 260.0,254.9 450.0,248.8 830.0,244.1" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="70.0" cy="254.2" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="117.5" cy="254.2" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="165.0" cy="253.4" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="260.0" cy="254.9" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="450.0" cy="248.8" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="830.0" cy="244.1" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<polyline points="70.0,317.5 117.5,317.5 165.0,317.5 260.0,317.5 450.0,266.1 830.0,168.5" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="70.0" cy="317.5" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="117.5" cy="317.5" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="165.0" cy="317.5" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="260.0" cy="317.5" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="450.0" cy="266.1" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="830.0" cy="168.5" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<line x1="570" y1="75" x2="596" y2="75" stroke="#d62728" stroke-width="3"/>
+<text x="604" y="79" font-family="Arial" font-size="13">Analytical bound</text>
+<line x1="570" y1="99" x2="596" y2="99" stroke="#1f77b4" stroke-width="3"/>
+<text x="604" y="103" font-family="Arial" font-size="13">BookSim2 max</text>
+<line x1="570" y1="123" x2="596" y2="123" stroke="#2ca02c" stroke-width="3"/>
+<text x="604" y="127" font-family="Arial" font-size="13">Payload utilization</text>
+<text x="450.0" y="455" text-anchor="middle" font-family="Arial" font-size="13">pack timeout (cycles)</text>
+<text x="18" y="235.0" transform="rotate(-90 18 235.0)" text-anchor="middle" font-family="Arial" font-size="13">delay (cycles)</text>
+<text x="882" y="235.0" transform="rotate(90 882 235.0)" text-anchor="middle" font-family="Arial" font-size="13">payload utilization</text>
+</svg>

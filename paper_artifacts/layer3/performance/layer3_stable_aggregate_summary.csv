@@ -1,0 +1,7 @@
+rate,monolithic_latency_avg,monolithic_latency_max,chiplet_latency_avg,chiplet_latency_max,avg_latency_ratio_chiplet_over_mono,max_latency_ratio_chiplet_over_mono,monolithic_accepted,chiplet_accepted,monolithic_saturated,chiplet_saturated
+0.005,34.66,63,73.50,105,2.12,1.67,0.0050,0.0050,0,0
+0.01,35.22,59,76.15,130,2.16,2.20,0.0097,0.0096,0,0
+0.015,36.12,86,80.68,201,2.23,2.34,0.0145,0.0144,0,0
+0.02,37.77,104,88.47,303,2.34,2.91,0.0198,0.0198,0,0
+0.025,39.33,110,103.74,382,2.64,3.47,0.0247,0.0247,0,0
+0.03,41.40,145,177.97,1202,4.30,8.29,0.0296,0.0296,0,0

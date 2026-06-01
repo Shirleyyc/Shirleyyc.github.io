@@ -1,0 +1,10 @@
+unit_id,adapter,class,payload_flits,padding_flits,payload_utilization,first_pid,first_flit,pack_accumulator_entry_time,pack_emit_time,scheduler_enqueue_time,scheduler_grant_time,phy_entry_time,rx_reassembly_entry_time,rx_reassembly_output_time,rxq_enqueue_time,rxq_dequeue_time
+0,network_0/boundary_r6_to_r3,0,1,7,0.125,0,0,17,21,21,22,22,28,28,28,29
+1,network_0/boundary_r12_to_r6,0,1,7,0.125,0,0,17,40,40,41,41,47,47,47,48
+2,network_0/boundary_r6_to_r3,0,1,7,0.125,1,1,37,41,41,42,42,48,48,48,49
+3,network_0/boundary_r12_to_r6,0,1,7,0.125,1,1,37,60,60,61,61,67,67,67,68
+4,network_0/boundary_r6_to_r3,0,1,7,0.125,2,2,57,61,61,62,62,68,68,68,69
+5,network_0/boundary_r12_to_r6,0,1,7,0.125,2,2,57,80,80,81,81,87,87,87,88
+6,network_0/boundary_r6_to_r3,0,1,7,0.125,3,3,77,81,81,82,82,88,88,88,89
+7,network_0/boundary_r12_to_r6,0,1,7,0.125,3,3,77,100,100,101,101,107,107,107,108
+8,network_0/boundary_r6_to_r3,0,1,7,0.125,4,4,97,101,101,102,102,108,108,108,109

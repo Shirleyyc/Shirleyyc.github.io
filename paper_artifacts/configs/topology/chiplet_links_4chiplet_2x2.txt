@@ -1,0 +1,21 @@
+# 4 chiplets connected as a 2x2 mesh:
+#
+#   C0 ---- C1
+#   |       |
+#   |       |
+#   C2 ---- C3
+#
+# Format:
+# link <src_chiplet> <src_x> <src_y> <dst_chiplet> <dst_x> <dst_y> <latency>
+
+# Top row horizontal link
+link 0 1 1 1 0 1 5
+
+# Left column vertical link
+link 0 1 1 2 1 0 5
+
+# Right column vertical link
+link 1 0 1 3 0 0 5
+
+# Bottom row horizontal link
+link 2 1 0 3 0 0 5

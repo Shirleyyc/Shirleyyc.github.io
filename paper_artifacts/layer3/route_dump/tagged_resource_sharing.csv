@@ -1,0 +1,8 @@
+tagged_flow,resource_order,resource_id,resource_type,all_class_aware_flow_count,other_node_flow_count,other_class_aware_flow_count,other_node_flows_sharing,other_class_flows_sharing,all_class_flows_using_resource
+0->15,0,"C0.R(0,0).out_E",intra_chiplet_router_output,2,0,0,,,BE:0->15|HP:0->15
+0->15,1,"C0.R(1,0).out_S",intra_chiplet_router_output,4,1,2,1->14,BE:1->14|HP:1->14,BE:0->15|BE:1->14|HP:0->15|HP:1->14
+0->15,2,B01,ucie_boundary,8,3,6,1->14|2->13|3->12,BE:1->14|BE:2->13|BE:3->12|HP:1->14|HP:2->13|HP:3->12,BE:0->15|BE:1->14|BE:2->13|BE:3->12|HP:0->15|HP:1->14|HP:2->13|HP:3->12
+0->15,3,B13,ucie_boundary,8,3,6,1->14|2->13|3->12,BE:1->14|BE:2->13|BE:3->12|HP:1->14|HP:2->13|HP:3->12,BE:0->15|BE:1->14|BE:2->13|BE:3->12|HP:0->15|HP:1->14|HP:2->13|HP:3->12
+0->15,4,"C3.R(0,0).out_E",intra_chiplet_router_output,4,1,2,2->13,BE:2->13|HP:2->13,BE:0->15|BE:2->13|HP:0->15|HP:2->13
+0->15,5,"C3.R(1,0).out_S",intra_chiplet_router_output,2,0,0,,,BE:0->15|HP:0->15
+0->15,6,"C3.R(1,1).out_LOCAL_N15",local_ejection,2,0,0,,,BE:0->15|HP:0->15

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700">Layer2-C: RX Reinjection Service Sweep</text>
+<line x1="75" y1="405" x2="825" y2="405" stroke="#222"/>
+<line x1="75" y1="55" x2="75" y2="405" stroke="#222"/>
+<line x1="825" y1="55" x2="825" y2="405" stroke="#222"/>
+<line x1="75" y1="405.0" x2="825" y2="405.0" stroke="#e8e8e8"/>
+<text x="67" y="409.0" text-anchor="end" font-family="Arial" font-size="11">0</text>
+<text x="833" y="409.0" text-anchor="start" font-family="Arial" font-size="11">0</text>
+<line x1="75" y1="335.0" x2="825" y2="335.0" stroke="#e8e8e8"/>
+<text x="67" y="339.0" text-anchor="end" font-family="Arial" font-size="11">116</text>
+<text x="833" y="339.0" text-anchor="start" font-family="Arial" font-size="11">18</text>
+<line x1="75" y1="265.0" x2="825" y2="265.0" stroke="#e8e8e8"/>
+<text x="67" y="269.0" text-anchor="end" font-family="Arial" font-size="11">232</text>
+<text x="833" y="269.0" text-anchor="start" font-family="Arial" font-size="11">36</text>
+<line x1="75" y1="195.0" x2="825" y2="195.0" stroke="#e8e8e8"/>
+<text x="67" y="199.0" text-anchor="end" font-family="Arial" font-size="11">348</text>
+<text x="833" y="199.0" text-anchor="start" font-family="Arial" font-size="11">53</text>
+<line x1="75" y1="125.0" x2="825" y2="125.0" stroke="#e8e8e8"/>
+<text x="67" y="129.0" text-anchor="end" font-family="Arial" font-size="11">464</text>
+<text x="833" y="129.0" text-anchor="start" font-family="Arial" font-size="11">71</text>
+<line x1="75" y1="55.0" x2="825" y2="55.0" stroke="#e8e8e8"/>
+<text x="67" y="59.0" text-anchor="end" font-family="Arial" font-size="11">579</text>
+<text x="833" y="59.0" text-anchor="start" font-family="Arial" font-size="11">89</text>
+<line x1="825.0" y1="405" x2="825.0" y2="410" stroke="#222"/>
+<text x="825.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">1</text>
+<line x1="675.0" y1="405" x2="675.0" y2="410" stroke="#222"/>
+<text x="675.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.95</text>
+<line x1="525.0" y1="405" x2="525.0" y2="410" stroke="#222"/>
+<text x="525.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.9</text>
+<line x1="375.0" y1="405" x2="375.0" y2="410" stroke="#222"/>
+<text x="375.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.85</text>
+<line x1="225.0" y1="405" x2="225.0" y2="410" stroke="#222"/>
+<text x="225.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.8</text>
+<line x1="165.0" y1="405" x2="165.0" y2="410" stroke="#222"/>
+<text x="165.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.78</text>
+<line x1="75.0" y1="405" x2="75.0" y2="410" stroke="#222"/>
+<text x="75.0" y="427" text-anchor="middle" font-family="Arial" font-size="11">0.75</text>
+<polyline points="825.0,254.0 675.0,240.1 525.0,222.6 375.0,197.8 225.0,162.8 165.0,144.0 75.0,108.4" fill="none" stroke="#d62728" stroke-width="2.5"/>
+<circle cx="825.0" cy="254.0" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="675.0" cy="240.1" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="525.0" cy="222.6" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="375.0" cy="197.8" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="225.0" cy="162.8" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="165.0" cy="144.0" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<circle cx="75.0" cy="108.4" r="3" fill="white" stroke="#d62728" stroke-width="2"/>
+<polyline points="825.0,287.8 675.0,287.8 525.0,287.8 375.0,287.8 225.0,280.0 165.0,271.5" fill="none" stroke="#1f77b4" stroke-width="2.5"/>
+<circle cx="825.0" cy="287.8" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="675.0" cy="287.8" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="525.0" cy="287.8" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="375.0" cy="287.8" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="225.0" cy="280.0" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<circle cx="165.0" cy="271.5" r="3" fill="white" stroke="#1f77b4" stroke-width="2"/>
+<polyline points="825.0,180.2 675.0,180.2 525.0,180.2 375.0,180.2 225.0,172.3 165.0,125.0" fill="none" stroke="#2ca02c" stroke-width="2.5"/>
+<circle cx="825.0" cy="180.2" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="675.0" cy="180.2" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="525.0" cy="180.2" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="375.0" cy="180.2" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="225.0" cy="172.3" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<circle cx="165.0" cy="125.0" r="3" fill="white" stroke="#2ca02c" stroke-width="2"/>
+<text x="75.0" y="71" text-anchor="middle" font-family="Arial" font-size="12" fill="#b00020">sat.</text>
+<line x1="560" y1="76" x2="586" y2="76" stroke="#d62728" stroke-width="3"/>
+<text x="594" y="80" font-family="Arial" font-size="13">Analytical bound</text>
+<line x1="560" y1="100" x2="586" y2="100" stroke="#1f77b4" stroke-width="3"/>
+<text x="594" y="104" font-family="Arial" font-size="13">BookSim2 max</text>
+<line x1="560" y1="124" x2="586" y2="124" stroke="#2ca02c" stroke-width="3"/>
+<text x="594" y="128" font-family="Arial" font-size="13">RXQ release max</text>
+<text x="450.0" y="455" text-anchor="middle" font-family="Arial" font-size="13">reinjection service rate (NoC flits/cycle)</text>
+<text x="18" y="235.0" transform="rotate(-90 18 235.0)" text-anchor="middle" font-family="Arial" font-size="13">delay (cycles)</text>
+<text x="882" y="235.0" transform="rotate(90 882 235.0)" text-anchor="middle" font-family="Arial" font-size="13">RXQ release max (cycles)</text>
+</svg>

@@ -51,6 +51,8 @@
 #include "trafficmanager.hpp"
 #include "random_utils.hpp"
 #include "network.hpp"
+#include "networks/chipletnet.hpp"
+#include "chiplet/ucie_trace.hpp"
 #include "injection.hpp"
 #include "power_module.hpp"
 
@@ -96,9 +98,11 @@ ostream * gWatchOut;
 
 bool Simulate( BookSimConfig const & config )
 {
+  cout << "[DEBUG] Simulate: Starting simulation" << endl;
   vector<Network *> net;
 
   int subnets = config.GetInt("subnets");
+  cout << "[DEBUG] Simulate: subnets = " << subnets << endl;
   /*To include a new network, must register the network here
    *add an else if statement with the name of the network
    */
@@ -106,7 +110,9 @@ bool Simulate( BookSimConfig const & config )
   for (int i = 0; i < subnets; ++i) {
     ostringstream name;
     name << "network_" << i;
+    cout << "[DEBUG] Simulate: Creating network " << name.str() << endl;
     net[i] = Network::New( config, name.str() );
+    cout << "[DEBUG] Simulate: Network " << name.str() << " created successfully" << endl;
   }
 
   /*tcc and characterize are legacy
@@ -114,7 +120,9 @@ bool Simulate( BookSimConfig const & config )
    */
 
   assert(trafficManager == NULL);
+  cout << "[DEBUG] Simulate: Creating traffic manager" << endl;
   trafficManager = TrafficManager::New( config, net ) ;
+  cout << "[DEBUG] Simulate: Traffic manager created successfully" << endl;
 
   /*Start the simulation run
    */
@@ -124,7 +132,9 @@ bool Simulate( BookSimConfig const & config )
   total_time = 0.0;
   gettimeofday(&start_time, NULL);
 
+  cout << "[DEBUG] Simulate: Starting traffic manager run" << endl;
   bool result = trafficManager->Run() ;
+  cout << "[DEBUG] Simulate: Traffic manager run completed, result = " << result << endl;
 
 
   gettimeofday(&end_time, NULL);
@@ -134,6 +144,13 @@ bool Simulate( BookSimConfig const & config )
   cout<<"Total run time "<<total_time<<endl;
 
   for (int i=0; i<subnets; ++i) {
+
+    if(config.GetInt("print_d2d_stats") > 0) {
+      ChipletNet * chiplet_net = dynamic_cast<ChipletNet *>(net[i]);
+      if(chiplet_net) {
+        chiplet_net->DisplayD2DStats(cout);
+      }
+    }
 
     ///Power analysis
     if(config.GetInt("sim_power") > 0){
@@ -182,6 +199,8 @@ int main( int argc, char **argv )
 
   /*configure and run the simulator
    */
+  UcieTrace::Init(config);
   bool result = Simulate( config );
+  UcieTrace::Finalize(!result);
   return result ? -1 : 0;
 }

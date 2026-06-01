@@ -1,0 +1,6 @@
+- [Experiment progress summary](experiment_progress_summary.md) — current Layer1/Layer2 status, paper-facing story, result directories, and next steps
+- [Layer 1 two-class config](layer1_twoclass_config.md) — CURRENT paper L1: sync pt=16 case `0005_sync_pt16_hpP14B1_beP200B5ph0`, PHY split rerun with `ucie_experiment_mode=rx_release`, λ_HP=0.814 λ_BE=0.776, 0 violations
+- [Layer 1 worst-case config](layer1_worstcase_config.md) — old 3-class, kept as historical baseline
+- [Layer 2 sweep progress](layer2_sweep_progress.md) — CURRENT no-gate Layer2: two-class Layer1 baseline, lane_width + packetization/load + RX release; old ready-gate axis deprecated
+- [Layer 3 global bitcomp performance](layer3_bitcomp_perf.md) — CURRENT Layer3: two-class HP/BE global_bitcomp, monolithic 4x4 vs 4-chiplet 2x2x2x2; results in `runs/layer3_bitcomp_twoclass/`
+- [UCIe parameter semantics](ucie_parameter_semantics_memory.md) — decisions on PHY latency split, `ucie_lane_width` meaning, Layer2-A same-as-Layer1 PHY sweep, Layer2-C RX release knobs, and Layer3 HP/BE classes

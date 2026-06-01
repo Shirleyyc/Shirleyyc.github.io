@@ -28,8 +28,21 @@
 #include <iostream>
 #include <sstream>
 #include <ctime>
+#include <map>
 #include "random_utils.hpp"
 #include "traffic.hpp"
+
+namespace {
+
+struct GlobalChipletDesc {
+  int coord_x;
+  int coord_y;
+  int mesh_size_x;
+  int mesh_size_y;
+  int nodes_per_router;
+};
+
+}  // namespace
 
 TrafficPattern::TrafficPattern(int nodes)
 : _nodes(nodes)
@@ -67,12 +80,36 @@ TrafficPattern * TrafficPattern::New(string const & pattern, int nodes,
   TrafficPattern * result = NULL;
   if(pattern_name == "bitcomp") {
     result = new BitCompTrafficPattern(nodes);
+  } else if(pattern_name == "global_bitcomp") {
+    if(!config) {
+      cout << "Error: global_bitcomp requires configuration context." << endl;
+      exit(-1);
+    }
+    result = new GlobalBitCompTrafficPattern(nodes, config);
   } else if(pattern_name == "transpose") {
     result = new TransposeTrafficPattern(nodes);
+  } else if(pattern_name == "global_transpose") {
+    if(!config) {
+      cout << "Error: global_transpose requires configuration context." << endl;
+      exit(-1);
+    }
+    result = new GlobalTransposeTrafficPattern(nodes, config);
   } else if(pattern_name == "bitrev") {
     result = new BitRevTrafficPattern(nodes);
+  } else if(pattern_name == "global_bitrev") {
+    if(!config) {
+      cout << "Error: global_bitrev requires configuration context." << endl;
+      exit(-1);
+    }
+    result = new GlobalBitRevTrafficPattern(nodes, config);
   } else if(pattern_name == "shuffle") {
     result = new ShuffleTrafficPattern(nodes);
+  } else if(pattern_name == "global_shuffle") {
+    if(!config) {
+      cout << "Error: global_shuffle requires configuration context." << endl;
+      exit(-1);
+    }
+    result = new GlobalShuffleTrafficPattern(nodes, config);
   } else if(pattern_name == "randperm") {
     int perm_seed = -1;
     if(params.empty()) {
@@ -191,6 +228,41 @@ TrafficPattern * TrafficPattern::New(string const & pattern, int nodes,
       rates.resize(hotspots.size(), 1);
     }
     result = new HotSpotTrafficPattern(nodes, hotspots, rates);
+  } else if(pattern_name == "fixed_pair") {
+    if(params.size() < 2) {
+      cout << "Error: fixed_pair requires source and destination parameters: "
+           << pattern << endl;
+      exit(-1);
+    }
+    int src = atoi(params[0].c_str());
+    int dst = atoi(params[1].c_str());
+    result = new FixedPairTrafficPattern(nodes, src, dst);
+  } else if(pattern_name == "axi4_remote_uniform") {
+    int num_chiplets = -1;
+    if(params.size() >= 1) {
+      num_chiplets = atoi(params[0].c_str());
+    } else if(config) {
+      num_chiplets = config->GetInt("axi4_num_chiplets");
+    }
+
+    int nodes_per_chiplet = -1;
+    if(params.size() >= 2) {
+      nodes_per_chiplet = atoi(params[1].c_str());
+    } else if(config) {
+      nodes_per_chiplet = config->GetInt("axi4_nodes_per_chiplet");
+    }
+
+    if((num_chiplets <= 1) || (nodes_per_chiplet <= 0)) {
+      cout << "Error: axi4_remote_uniform requires valid "
+           << "axi4_num_chiplets (>1) and axi4_nodes_per_chiplet (>0): "
+           << pattern << endl;
+      exit(-1);
+    }
+
+    result = new AXI4RemoteUniformTrafficPattern(nodes, num_chiplets,
+                                                 nodes_per_chiplet);
+  } else if(pattern_name == "traffic_AXI4") {
+    result = new AXI4TrafficPattern(nodes);
   } else {
     cout << "Error: Unknown traffic pattern: " << pattern << endl;
     exit(-1);
@@ -277,6 +349,225 @@ int ShuffleTrafficPattern::dest(int source)
   assert((source >= 0) && (source < _nodes));
   int const shifted = source << 1;
   return ((shifted & (_nodes - 1)) | bool(shifted & _nodes));
+}
+
+GlobalPermutationTrafficPattern::GlobalPermutationTrafficPattern(
+    int nodes, Configuration const * const config)
+  : PermutationTrafficPattern(nodes)
+{
+  _BuildGlobalMappings(config);
+}
+
+int GlobalPermutationTrafficPattern::_GlobalSource(int source) const
+{
+  assert((source >= 0) && (source < _nodes));
+  assert(_node_to_global[source] >= 0);
+  return _node_to_global[source];
+}
+
+int GlobalPermutationTrafficPattern::_NodeFromGlobal(int global_dest) const
+{
+  assert((global_dest >= 0) && (global_dest < _nodes));
+  assert(_global_to_node[global_dest] >= 0);
+  return _global_to_node[global_dest];
+}
+
+void GlobalPermutationTrafficPattern::_BuildGlobalMappings(
+    Configuration const * const config)
+{
+  if(!config) {
+    cout << "Error: global_* traffic patterns require configuration." << endl;
+    exit(-1);
+  }
+
+  _node_to_global.assign(_nodes, -1);
+  _global_to_node.assign(_nodes, -1);
+
+  string const topology = config->GetStr("topology");
+  if(topology == "mesh") {
+    int const k = config->GetInt("k");
+    int const n = config->GetInt("n");
+    int c = 1;
+    try {
+      c = config->GetInt("c");
+    } catch(...) {
+    }
+
+    if((n != 2) || (c != 1) || (k * k != _nodes)) {
+      cout << "Error: global_* traffic patterns currently require a 2D mesh "
+           << "with c=1." << endl;
+      exit(-1);
+    }
+
+    for(int id = 0; id < _nodes; ++id) {
+      _node_to_global[id] = id;
+      _global_to_node[id] = id;
+    }
+    return;
+  }
+
+  if(topology == "chipletnet") {
+    vector<string> chiplet_files = config->GetStrArray("chiplet_config_files");
+    if(chiplet_files.empty()) {
+      cout << "Error: global_* traffic patterns currently require explicit "
+           << "chiplet_config_files for chipletnet." << endl;
+      exit(-1);
+    }
+
+    vector<GlobalChipletDesc> chiplets;
+    chiplets.reserve(chiplet_files.size());
+
+    int local_mesh_x = -1;
+    int local_mesh_y = -1;
+    int max_coord_x = -1;
+    int max_coord_y = -1;
+
+    for(size_t i = 0; i < chiplet_files.size(); ++i) {
+      Configuration chiplet_cfg;
+      chiplet_cfg.ParseFile(chiplet_files[i]);
+
+      GlobalChipletDesc desc;
+      desc.coord_x = chiplet_cfg.GetInt("coord_x");
+      desc.coord_y = chiplet_cfg.GetInt("coord_y");
+      desc.mesh_size_x = chiplet_cfg.GetInt("mesh_size_x");
+      desc.mesh_size_y = chiplet_cfg.GetInt("mesh_size_y");
+      desc.nodes_per_router = chiplet_cfg.GetInt("nodes_per_router");
+
+      if(desc.nodes_per_router != 1) {
+        cout << "Error: global_* traffic patterns currently require "
+             << "nodes_per_router=1 in chiplet configs." << endl;
+        exit(-1);
+      }
+
+      if(local_mesh_x < 0) {
+        local_mesh_x = desc.mesh_size_x;
+        local_mesh_y = desc.mesh_size_y;
+      } else if((local_mesh_x != desc.mesh_size_x) ||
+                (local_mesh_y != desc.mesh_size_y)) {
+        cout << "Error: global_* traffic patterns currently require all "
+             << "chiplets to share the same local mesh dimensions." << endl;
+        exit(-1);
+      }
+
+      if(desc.coord_x < 0 || desc.coord_y < 0) {
+        cout << "Error: global_* traffic patterns require non-negative "
+             << "chiplet coord_x/coord_y." << endl;
+        exit(-1);
+      }
+
+      max_coord_x = max(max_coord_x, desc.coord_x);
+      max_coord_y = max(max_coord_y, desc.coord_y);
+      chiplets.push_back(desc);
+    }
+
+    int const global_w = (max_coord_x + 1) * local_mesh_x;
+    int const global_h = (max_coord_y + 1) * local_mesh_y;
+    if(global_w * global_h != _nodes) {
+      cout << "Error: global_* traffic patterns require the explicit chiplet "
+           << "layout to form a dense rectangular logical plane." << endl;
+      exit(-1);
+    }
+
+    int node_base = 0;
+    for(size_t c = 0; c < chiplets.size(); ++c) {
+      GlobalChipletDesc const & desc = chiplets[c];
+      for(int y = 0; y < desc.mesh_size_y; ++y) {
+        for(int x = 0; x < desc.mesh_size_x; ++x) {
+          int const node_id = node_base + y * desc.mesh_size_x + x;
+          int const global_x = desc.coord_x * desc.mesh_size_x + x;
+          int const global_y = desc.coord_y * desc.mesh_size_y + y;
+          int const global_id = global_y * global_w + global_x;
+          _node_to_global[node_id] = global_id;
+          _global_to_node[global_id] = node_id;
+        }
+      }
+      node_base += desc.mesh_size_x * desc.mesh_size_y * desc.nodes_per_router;
+    }
+
+    for(int i = 0; i < _nodes; ++i) {
+      if((_node_to_global[i] < 0) || (_global_to_node[i] < 0)) {
+        cout << "Error: global_* traffic mapping failed to cover all nodes."
+             << endl;
+        exit(-1);
+      }
+    }
+    return;
+  }
+
+  cout << "Error: global_* traffic patterns currently support only mesh and "
+       << "explicit chipletnet topologies." << endl;
+  exit(-1);
+}
+
+GlobalBitCompTrafficPattern::GlobalBitCompTrafficPattern(
+    int nodes, Configuration const * const config)
+  : GlobalPermutationTrafficPattern(nodes, config)
+{
+}
+
+int GlobalBitCompTrafficPattern::dest(int source)
+{
+  int const global_source = _GlobalSource(source);
+  int const global_dest = ~global_source & (_nodes - 1);
+  return _NodeFromGlobal(global_dest);
+}
+
+GlobalTransposeTrafficPattern::GlobalTransposeTrafficPattern(
+    int nodes, Configuration const * const config)
+  : GlobalPermutationTrafficPattern(nodes, config), _shift(0)
+{
+  while(nodes >>= 1) {
+    ++_shift;
+  }
+  if(_shift % 2) {
+    cout << "Error: global_transpose requires the number of nodes to be an "
+         << "even power of two." << endl;
+    exit(-1);
+  }
+  _shift >>= 1;
+}
+
+int GlobalTransposeTrafficPattern::dest(int source)
+{
+  int const global_source = _GlobalSource(source);
+  int const mask_lo = (1 << _shift) - 1;
+  int const mask_hi = mask_lo << _shift;
+  int const global_dest =
+      (((global_source >> _shift) & mask_lo) |
+       ((global_source << _shift) & mask_hi));
+  return _NodeFromGlobal(global_dest);
+}
+
+GlobalBitRevTrafficPattern::GlobalBitRevTrafficPattern(
+    int nodes, Configuration const * const config)
+  : GlobalPermutationTrafficPattern(nodes, config)
+{
+}
+
+int GlobalBitRevTrafficPattern::dest(int source)
+{
+  int global_source = _GlobalSource(source);
+  int result = 0;
+  for(int n = _nodes; n > 1; n >>= 1) {
+    result = (result << 1) | (global_source % 2);
+    global_source >>= 1;
+  }
+  return _NodeFromGlobal(result);
+}
+
+GlobalShuffleTrafficPattern::GlobalShuffleTrafficPattern(
+    int nodes, Configuration const * const config)
+  : GlobalPermutationTrafficPattern(nodes, config)
+{
+}
+
+int GlobalShuffleTrafficPattern::dest(int source)
+{
+  int const global_source = _GlobalSource(source);
+  int const shifted = global_source << 1;
+  int const global_dest =
+      ((shifted & (_nodes - 1)) | bool(shifted & _nodes));
+  return _NodeFromGlobal(global_dest);
 }
 
 DigitPermutationTrafficPattern::DigitPermutationTrafficPattern(int nodes, int k,
@@ -523,4 +814,70 @@ int HotSpotTrafficPattern::dest(int source)
   }
   assert(_rates.back() > pct);
   return _hotspots.back();
+}
+
+FixedPairTrafficPattern::FixedPairTrafficPattern(int nodes, int src, int dst)
+  : TrafficPattern(nodes), _src(src), _dst(dst)
+{
+  if((_src < 0) || (_src >= _nodes) || (_dst < 0) || (_dst >= _nodes)) {
+    cout << "Error: fixed_pair requires source and destination within [0, "
+         << (_nodes - 1) << "]." << endl;
+    exit(-1);
+  }
+}
+
+int FixedPairTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  return (source == _src) ? _dst : source;
+}
+
+AXI4TrafficPattern::AXI4TrafficPattern(int nodes)
+  : TrafficPattern(nodes)
+{
+}
+
+int AXI4TrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+  // TODO: Implement AXI4 traffic destination generation.
+  return source;
+}
+
+AXI4RemoteUniformTrafficPattern::AXI4RemoteUniformTrafficPattern(
+    int nodes, int num_chiplets, int nodes_per_chiplet)
+  : TrafficPattern(nodes), _num_chiplets(num_chiplets),
+    _nodes_per_chiplet(nodes_per_chiplet)
+{
+  if(_num_chiplets <= 1) {
+    cout << "Error: axi4_remote_uniform requires more than one chiplet."
+         << endl;
+    exit(-1);
+  }
+  if(_nodes_per_chiplet <= 0) {
+    cout << "Error: axi4_remote_uniform requires a positive "
+         << "nodes_per_chiplet." << endl;
+    exit(-1);
+  }
+  if(_num_chiplets * _nodes_per_chiplet != _nodes) {
+    cout << "Error: axi4_remote_uniform expects "
+         << "axi4_num_chiplets * axi4_nodes_per_chiplet == total nodes ("
+         << _num_chiplets << " * " << _nodes_per_chiplet << " != "
+         << _nodes << ")." << endl;
+    exit(-1);
+  }
+}
+
+int AXI4RemoteUniformTrafficPattern::dest(int source)
+{
+  assert((source >= 0) && (source < _nodes));
+
+  int const src_chiplet = source / _nodes_per_chiplet;
+  int dst_chiplet = RandomInt(_num_chiplets - 2);
+  if(dst_chiplet >= src_chiplet) {
+    ++dst_chiplet;
+  }
+
+  int const chiplet_base = dst_chiplet * _nodes_per_chiplet;
+  return chiplet_base + RandomInt(_nodes_per_chiplet - 1);
 }

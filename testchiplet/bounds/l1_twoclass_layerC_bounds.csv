@@ -1,0 +1,3 @@
+flow,class,src,dest,T_src,T_pkt,T_sch,T_rxfe,T_rel,T_gate,burst_term,T_dest,D_bound,R_sch,R_rel,R_cd,sigma_hat_f
+HP,0,0,7,17.0,33.0,9.0,1.0,2.0,8.0,33.0,24.0,127,0.25,0.125,0.125,4.125
+BE,1,3,4,7.0,33.0,34.0,1.0,17.0,76.0,28.8,54.0,251,0.1875,0.0625,0.0625,1.8

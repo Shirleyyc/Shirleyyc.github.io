@@ -3,3 +3,16 @@
 ._*
 .Apple*
 .DS_Store
+
+# Local environments and editor state
+.venv/
+.vscode/
+
+# Generated caches and temporary working files
+__pycache__/
+*.py[cod]
+*.log
+tmpdoc/
+
+# Large experiment outputs
+runs/
